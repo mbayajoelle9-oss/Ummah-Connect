@@ -1,0 +1,1 @@
+{ "expo": { "name": "Ummah Connect", "slug": "ummah-connect", "scheme": "ummah", "plugins": ["expo-router"], "userInterfaceStyle": "automatic" } }
