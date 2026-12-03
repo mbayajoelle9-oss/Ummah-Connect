@@ -6,6 +6,7 @@ const { ZodError } = require('zod');
 const { requireAuth } = require('./middleware/auth');
 
 const app = express();
+app.set('trust proxy', 1); // Render place l'API derrière un proxy : nécessaire pour le rate limiting
 app.use(helmet(), express.json({ limit: '100kb' }), rateLimit({ windowMs: 60_000, limit: 200 }));
 app.use(cors({ origin: process.env.WEB_ORIGIN ? process.env.WEB_ORIGIN.split(',') : false }));
 app.get('/api/v1/health', (_q, r) => r.json({ ok: true }));

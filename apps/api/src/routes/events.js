@@ -11,7 +11,12 @@ router.post('/', requireRole('SUPER_ADMIN', 'IMAM'), async (req, res) => {
   }).parse(req.body);
   res.status(201).json(await Event.create({ ...d, mosqueId: resolveMosqueId(req.user, mosqueId) }));
 });
-router.get('/', async (req, res) => res.json(await Event.find(tenantFilter(req.user)).sort('startsAt').limit(200).select('-registrations')));
+// Liste avec statistiques agrégées uniquement (compteurs), jamais les identités des inscrits ou des présents.
+router.get('/', async (req, res) => {
+  const events = await Event.find(tenantFilter(req.user)).sort('startsAt').limit(200).lean();
+  const counts = await Attendance.aggregate([{ $match: { eventId: { $in: events.map((e) => e._id) } } }, { $group: { _id: '$eventId', n: { $sum: 1 } } }]);
+  res.json(events.map(({ registrations, ...e }) => ({ ...e, registrationsCount: registrations.length, attendanceCount: counts.find((c) => String(c._id) === String(e._id))?.n || 0 })));
+});
 
 router.post('/:id/register', async (req, res) => {
   const { memberId } = z.object({ memberId: z.string() }).parse(req.body);

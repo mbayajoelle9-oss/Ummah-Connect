@@ -1,0 +1,29 @@
+# Render Blueprint : New + → Blueprint → choisir ce dépôt.
+services:
+  - type: web
+    name: ummah-connect-api
+    runtime: node
+    rootDir: apps/api
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/v1/health
+    plan: free              # passer à "starter" (7 $/mois) pour un usage réel : le plan free s endort après 15 min
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: MONGODB_URI
+        sync: false          # à coller : chaîne de connexion MongoDB Atlas
+      - key: JWT_ACCESS_SECRET
+        generateValue: true
+      - key: JWT_REFRESH_SECRET
+        generateValue: true
+      - key: WEB_ORIGIN
+        sync: false          # URL Vercel, ex. https://ummah-connect.vercel.app
+      - key: SMS_PROVIDER
+        value: none
+      - key: AT_USERNAME
+        sync: false
+      - key: AT_API_KEY
+        sync: false
+      - key: AT_SENDER_ID
+        sync: false

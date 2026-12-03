@@ -1,7 +1,18 @@
 import './globals.css';
 import type { ReactNode } from 'react';
+import { Inter } from 'next/font/google';
 
-export const metadata = { title: 'Ummah Connect' };
+const inter = Inter({ subsets: ['latin'], variable: '--font-inter', display: 'swap' });
+export const metadata = { title: 'Ummah Connect', description: 'Gestion, communication et accompagnement des communautés' };
+
+// Applique le thème avant l'affichage pour éviter le flash clair/sombre.
+const themeScript = `try{var t=localStorage.getItem('theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark')}catch(e){}`;
+
 export default function RootLayout({ children }: { children: ReactNode }) {
-  return <html lang="fr"><body>{children}</body></html>;
+  return (
+    <html lang="fr" className={inter.variable} suppressHydrationWarning>
+      <head><script dangerouslySetInnerHTML={{ __html: themeScript }} /></head>
+      <body className="font-sans">{children}</body>
+    </html>
+  );
 }

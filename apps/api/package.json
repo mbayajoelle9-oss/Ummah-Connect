@@ -1,5 +1,25 @@
 {
-  "name": "api", "version": "0.1.0", "private": true,
-  "scripts": { "start": "node --env-file=../../.env src/server.js", "dev": "node --env-file=../../.env --watch src/server.js", "seed": "node --env-file=../../.env src/seed.js", "test": "node --test \"test/*.test.js\"" },
-  "dependencies": { "bcryptjs": "^2.4.3", "cors": "^2.8.5", "express": "^5.0.1", "express-rate-limit": "^7.4.0", "helmet": "^7.1.0", "jsonwebtoken": "^9.0.2", "mongoose": "^8.7.0", "zod": "^3.23.0" }
+  "name": "api",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --env-file=../../.env --watch src/server.js",
+    "seed": "node --env-file=../../.env src/seed.js",
+    "seed:prod": "node src/seed.js",
+    "test": "node --test \"test/*.test.js\""
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "express": "^5.0.1",
+    "express-rate-limit": "^7.4.0",
+    "helmet": "^7.1.0",
+    "jsonwebtoken": "^9.0.2",
+    "mongoose": "^8.7.0",
+    "zod": "^3.23.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
 }
