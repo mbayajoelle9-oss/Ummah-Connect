@@ -2,7 +2,14 @@ const { Schema, model, Types } = require('mongoose');
 const opts = { timestamps: true };
 const ref = (r, extra = {}) => ({ type: Types.ObjectId, ref: r, ...extra });
 
-const Mosque = model('Mosque', new Schema({ name: { type: String, required: true }, city: String, commune: String, prayerMethod: { type: String, default: 'MWL' } }, opts));
+const Mosque = model('Mosque', new Schema({
+  name: { type: String, required: true }, city: String, commune: String, address: String, phone: String,
+  // Position géographique (WGS84) : facultative, les deux valeurs vont ensemble.
+  lat: { type: Number, min: -90, max: 90 }, lng: { type: Number, min: -180, max: 180 },
+  // Estimation déclarée des fidèles ; les inscrits réels sont calculés à partir des membres.
+  estimatedFaithful: { type: Number, min: 0 },
+  prayerMethod: { type: String, default: 'MWL' },
+}, opts));
 
 const User = model('User', new Schema({
   phone: { type: String, unique: true, required: true }, email: String, passwordHash: String,

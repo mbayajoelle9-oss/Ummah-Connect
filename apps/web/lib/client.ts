@@ -23,3 +23,15 @@ export function useList<T = any>(path: string) {
   useEffect(() => { reload(); }, [reload]);
   return { data, error, loading, reload };
 }
+
+export type Me = { id: string; phone: string; role: string; mosque: { id: string; name: string } | null };
+let mePromise: Promise<Me> | null = null;
+/** Profil de l'utilisateur connecté (rôle, mosquée), chargé une seule fois. */
+export function useMe() {
+  const [me, setMe] = useState<Me | null>(null);
+  useEffect(() => {
+    if (!mePromise) mePromise = api<Me>('users/me');
+    mePromise.then(setMe).catch(() => { mePromise = null; });
+  }, []);
+  return me;
+}

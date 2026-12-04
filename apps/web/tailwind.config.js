@@ -14,5 +14,5 @@ module.exports = {
       boxShadow: { card: '0 1px 2px rgb(15 23 42 / 0.05), 0 4px 16px rgb(15 23 42 / 0.04)' },
     },
   },
-  plugins: [require('@tailwindcss/forms')({ strategy: 'class' })],
+  plugins: [require('@tailwindcss/forms')],
 };

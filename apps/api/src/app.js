@@ -13,6 +13,7 @@ app.get('/api/v1/health', (_q, r) => r.json({ ok: true }));
 app.use('/api/v1/auth', require('./routes/auth'));
 app.use('/api/v1', requireAuth);
 app.use('/api/v1/mosques', require('./routes/mosques'));
+app.use('/api/v1/users', require('./routes/users'));
 app.use('/api/v1/members', require('./routes/members'));
 app.use('/api/v1/events', require('./routes/events'));
 app.use('/api/v1/communication', require('./routes/communication'));
